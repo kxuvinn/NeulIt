@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>커뮤니티 메인 페이지</title>
+    <link rel="stylesheet" href="../13_NeulIt_style.css">
+    <link rel="stylesheet" href="13_NeulIt_Community.css">
+    <link rel="stylesheet" href="13_NeulIt_Auth.css">
+</head>
+<body>
+    <!--헤더-->
+    <header>
+        <nav class="nav-container">
+            <a href="../Lecture/13_NeulIt_LectureMain.html"><img src="../Images/main_logoicon.png" alt="로고" class="logo"></a>
+            <div class="menu">
+                <input type="radio" id="lecture" name="nav" value="lecture">
+                <label for="lecture"><a href="../Lecture/13_NeulIt_LectureMain.html">강의</a></label>
+
+                <input type="radio" id="mentoring" name="nav" value="mentoring">
+                <label for="mentoring"><a href="../Mentoring/13_NeulIt_MentoringMain.html">멘토링</a></label>
+
+                <input type="radio" id="community" name="nav" value="community" checked>
+                <label for="community"><a href="../Community/13_NeulIt_CommunityMain.html">커뮤니티</a></label>
+
+                <input type="radio" id="clip" name="nav" value="clip">
+                <label for="clip"><a href="../Clip/13_NeulIt_ClipMain.html">클립</a></label>
+            </div>
+            <div>
+                <a href="../Basket/13_NeulIt_Basket.html"><img src="../Images/cart.svg" alt="장바구니" class="icon"></a>
+
+                <div class="profile-dropdown-container">
+                    <img src="../Images/profile.svg" alt="마이페이지" class="icon" id="profileIcon">
+                
+                    <div class="profile-menu-box" id="profileMenu">
+                        <a href="../Profile/13_NeulIt_ProfileDash.html" class="menu-item-header">
+                            <img src="../Images/me.png" alt="프로필 이미지" class="dropdown-profile-img">
+                            <span id="dropdownUserName"></span>
+                            <span class="arrow">&gt;</span>
+                        </a>
+                        <hr>
+                        <a href="../Profile/13_NeulIt_ProfileLecture.html" class="menu-item">내 학습</a>
+                        <a href="../Profile/13_NeulIt_ProfileMentoring.html" class="menu-item">멘토링</a>
+                        <a href="../Profile/13_NeulIt_ProfileCommunity.html" class="menu-item">커뮤니티 게시글</a>
+                        <hr>
+                        <button class="logout-btn" id="logoutButton">로그아웃</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!--메인-->
+    <main class="main-container">
+    
+    <!--왼쪽 박스-->
+    <aside>
+        <div class="sidebar">
+            <h3>카테고리</h3>
+            <input type="radio" id="qna" name="category" value="qna" checked>
+            <label for="qna">질문 & 답변</label>
+            <input type="radio" id="study" name="category" value="study">
+            <label for="study">스터디 & 팀프로젝트</label>
+            <input type="radio" id="worry" name="category" value="worry">
+            <label for="worry">고민있어요</label>
+        </div>
+    </aside>
+
+    <!--질문글 목록-->
+    <section class="content">   
+        <div> 
+            <div class="search-inputs">
+                <input type="text" placeholder="궁금한 질문을 검색해보세요!" class="search-text">
+                <button class="search-button">검색</button>
+            </div>
+            
+            <div class="tag-search">
+                <input type="text" placeholder="# 태그로 검색해보세요!" class="tag-search-text">
+                <button class="reset-button">초기화</button>
+            </div>
+            
+            <div class="filter">
+                <div class="filter-options">
+                    <input type="radio" id="new" name="filter" value="new" checked>
+                    <label for="new">최신순</label>
+                    <input type="radio" id="correctly" name="filter" value="correctly">
+                    <label for="correctly">정확도순</label>
+                    <input type="radio" id="comment" name="filter" value="comment">
+                    <label for="comment">댓글많은순</label>
+                </div>
+                <a href="13_NeulIt_CommunityWrite.html" class="write-button-link"><button class="write-button">✏️글쓰기</button></a>
+            </div>
+        </div>
+        <div id="post-list"></div>
+    </section>
+
+        <!--오른쪽 박스-->
+        <aside class="right-sidebar">
+            <div class="popular-tags"> 
+                <h4>인기 태그</h4>
+                <div class="tags-grid"> 
+                    <span class="tag-item">python</span>
+                    <span class="tag-item">java</span>
+                    <span class="tag-item">머신러닝</span>
+                    <span class="tag-item">spring</span>
+                    <span class="tag-item">spring-boot</span>
+                    <span class="tag-item">pandas</span>
+                    <span class="tag-item">빅데이터</span>
+                    <span class="tag-item">빅데이터분석기사</span>
+                    <span class="tag-item">react</span>
+                    <span class="tag-item">jpa</span>
+                </div>
+            </div>
+
+            <div class="popular-posts"> 
+                <h4>주간 인기글</h4>
+                <ul>
+                    <li>
+                        <a href="#">
+                            <span class="post-title">Spring Boot 기반 백엔드 1명 모집합니다.</span>
+                            <span class="writer">by. KHY</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="post-title">[FE] 운영까지 함께할 카톡 테마 커스텀 서비스 개발자 모집합니다.</span>
+                            <span class="writer">by. cy.l</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="post-title">함께 성장할 프로젝트 디자이너 모집합니다.</span>
+                            <span class="writer">by. 수빈</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+    </main>
+
+
+            <!-- 페이지 이동 -->
+    <div class="pagination">
+
+        <input type="radio" id="page1" name="page" checked>
+        <label for="page1">1</label>
+
+        <input type="radio" id="page2" name="page">
+        <label for="page2">2</label>
+
+        <input type="radio" id="page3" name="page">
+        <label for="page3">3</label>
+
+        <input type="radio" id="page4" name="page">
+        <label for="page4">4</label>
+
+        <input type="radio" id="page5" name="page">
+        <label for="page5">5</label>
+
+    </div>
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="fooer-top">
+                <img src="../Images/footer_logo.PNG" alt="로고" class="footer-logo">
+            </div>
+            <div class="footer-info">
+                <p>(주)늘잇 | 숙명여자대학교 2025학년도 2학기 웹프로그래밍 13팀 기말과제</p>
+                <p>2415028 김수빈 | 2413954 김영채 | 2414801 김하영 | 2411041 이채연 | 2110359 여수민</p>
+                <p class="footer-copy">© NEULIT. ALL RIGHTS RESERVED</p>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <div id="authModal" class="modal-overlay">
+        <div id="modal-content-wrapper" class="modal-content">
+            <p style="text-align: center;">폼을 불러오는 중...</p>
+        </div>
+    </div>
+
+    <script src="./13_NeulIt_CommunityMain.js"></script>
+    <script src="../13_NeulIt_dropdown.js"></script>
+    
+</body>
+</html>
