@@ -78,7 +78,7 @@ function renderMentoringList(list, container) {
     }
 
     list.forEach(m => {
-        const imgSrc = m.img || "../Images/woman1.jpg";
+        const imgSrc = m.img || "../Images/woman.jpg";
         const idParam = m.id ? `?id=${m.id}` : "";
 
         const card = `

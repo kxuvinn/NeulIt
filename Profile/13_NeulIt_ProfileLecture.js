@@ -248,12 +248,119 @@ document.addEventListener("DOMContentLoaded", async () => {
     tabBtns[0].addEventListener("click", () => activateTab("studying"));
     tabBtns[1].addEventListener("click", () => activateTab("certificate"));
 
-    btnStudying.addEventListener("click", () => renderLectures("studying"));
-    btnCompleted.addEventListener("click", () => renderLectures("completed"));
+    btnStudying.addEventListener("click", () => {
+        renderLectures("studying");
+    
+        document.querySelectorAll(".status-btn").forEach(btn => btn.classList.remove("active"));
+        btnStudying.classList.add("active");
+    });
+    
+    btnCompleted.addEventListener("click", () => {
+        renderLectures("completed");
+    
+        document.querySelectorAll(".status-btn").forEach(btn => btn.classList.remove("active"));
+        btnCompleted.classList.add("active");
+    });
+    
 
     if (sortSelect) {
         sortSelect.addEventListener("change", () => {
             renderLectures("studying");
         });
     }
+});
+
+/* -----------------------------------------
+   수료증 PDF 발급 기능
+----------------------------------------- */
+
+document.addEventListener("click", (e) => {
+    if (!e.target.classList.contains("cert-btn")) return;
+
+    const courseId = e.target.dataset.id;
+    const c = allCourses[courseId];
+
+    // PDF HTML template
+    const html = `
+        <div id="certificatePDF" style="
+            width: 794px;
+            height: 1123px;
+            padding: 80px 70px;
+            box-sizing: border-box;
+            font-family: 'Pretendard', sans-serif;
+            color: #222;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+        ">
+            <div style="
+                width:100%;
+                height: 70px;
+                background: linear-gradient(90deg, #EC8201, #FF9F43);
+                border-radius: 10px;
+                margin-bottom: 50px;
+                display: flex;
+                align-items: center;
+                padding-left: 30px;
+                color: white;
+                font-size: 26px;
+                font-weight: 700;
+            ">
+                NeulIt Certificate
+            </div>
+
+            <br><br>
+
+            <h1 style="text-align:center; font-size:40px; font-weight:800; margin: 30px 0 20px;">수료증</h1>
+
+            <br>
+
+            <p style="text-align:center; font-size:18px; color:#555; margin-bottom:50px;">
+                본 학습자는 아래 교육 과정을 성공적으로 수료하였음을 인증합니다.
+            </p>
+
+            <br><br>
+
+            <h2 style="text-align:center; font-size:30px; font-weight:700; margin-bottom:25px;">
+                ${c.title}
+            </h2>
+
+            <p style="text-align:center; font-size:22px; font-weight:600; color:#EC8201; margin-bottom:220px;">
+                강사: ${c.instructor}
+            </p>
+
+            <br><br><br><br><br>
+
+            <div style="width:100%; display:flex; justify-content:center; margin-bottom:40px;">
+                <div style="border-top:2px solid #EC8201; width:260px; padding-top:10px; text-align:center; font-size:18px; color:#222; font-weight:600;">
+                    NeulIt
+                </div>
+            </div>
+
+            <p style="text-align:center; font-size:14px; color:#AAA; margin-top:auto;">
+                © NeulIt. All rights reserved.
+            </p>
+        </div>
+    `;
+
+    // PDF 생성용 임시 DOM 추가
+    const temp = document.createElement("div");
+    temp.innerHTML = html;
+    document.body.appendChild(temp);
+
+    const target = temp.querySelector("#certificatePDF");
+
+    // PDF 변환
+    html2canvas(target, { scale: 2 }).then(canvas => {
+        const img = canvas.toDataURL("image/png");
+        const pdf = new jspdf.jsPDF("p", "mm", "a4");
+
+        const width = 210;
+        const height = canvas.height * (210 / canvas.width);
+
+        pdf.addImage(img, "PNG", 0, 0, width, height);
+        pdf.save(`${c.title}_수료증.pdf`);
+
+        temp.remove();
+    });
 });
