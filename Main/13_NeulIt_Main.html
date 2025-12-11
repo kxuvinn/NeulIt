@@ -14,42 +14,18 @@
 
 <body>
 
-    <!-- 네비게이션 -->
-    <!-- <header>
-        <nav class="nav-container">
-            <a href="../Lecture/13_NeulIt_Main.html">
-                <img src="../Images/main_logoicon.png" alt="로고" class="logo">
-            </a>
-
-            <div class="menu">
-                <input type="radio" id="lecture" name="nav">
-                <label for="lecture"><a href="../Lecture/13_NeulItMain.html">강의</a></label>
-
-                <input type="radio" id="mentoring" name="nav">
-                <label for="mentoring"><a href="../Mentoring/13_NeulIt_mentoringMain.html">멘토링</a></label>
-
-                <input type="radio" id="community" name="nav">
-                <label for="community"><a href="../Community/13_NeulIt_CommunityMain.html">커뮤니티</a></label>
-
-                <input type="radio" id="clip" name="nav">
-                <label for="clip"><a href="../Clip/13_NeulIt_ClipMain.html">클립</a></label>
-            </div>
-
-            <div>
-                <a href="../Basket/13_NeulIt_Basket.html">
-                    <img src="../Images/cart.svg" class="icon" alt="장바구니">
-                </a>
-                <a href="../Profile/13_NeulIt_ProfileDash.html">
-                    <img src="../Images/profile.svg" class="icon" alt="프로필">
-                </a>
-            </div>
-        </nav>
-    </header> -->
+    <!-- 로그인, 회원가입 -->
+    <header class="top-header">
+        <div class="header-right">
+            <a href="../Login/13_NeulIt_Login.html" class="login-btn">로그인</a>
+            <a href="../Login/13_NeulIt_Signup.html" class="signup-btn">회원가입</a>
+        </div>
+    </header>
 
         <!-- 1. 메인 문구 -->
         <div class="main-title">
             <div>
-                <span class="title-fixed">NeulIT은 <br> IT 분야의 </span>
+                <span class="title-fixed"><span class="title">NeulIT</span> 은<br> IT 분야의 </span>
                 <span class="title-slide fade-slide">여정을 함께해요</span>
             </div>
             <div class="main-sub">
@@ -59,11 +35,11 @@
 
 
         <!-- 2. 메인 반응 리뷰 캐러셀 -->
-        <section class="carousel">
+        <section class="carousel fade-trigger">
             <div class="carousel__content">
                 <article class="carousel__card">
                     <div class="carousel__image">
-                        <img src="../Images/profile.svg" alt="img" class="carousel__img">
+                        <img src="../Images/me.png" alt="img" class="carousel__img">
                     </div>
 
                     <h4 class="carousel__name">김수빈</h4>
@@ -80,13 +56,13 @@
                         <h4 class="carousel__number">5.0</h4>
                     </div>
 
-                    <p>
-                        어쩌고저쩌고
+                    <p class="review">
+                        너무 좋아요!
                     </p>
                 </article>
                 <article class="carousel__card">
                     <div class="carousel__image">
-                        <img src="../Images/profile.svg" alt="img" class="carousel__img">
+                        <img src="../Images/me.png" alt="img" class="carousel__img">
                     </div>
 
                     <h4 class="carousel__name">김하영</h4>
@@ -103,13 +79,13 @@
                         <h4 class="carousel__number">5.0</h4>
                     </div>
 
-                    <p>
-                        어쩌고저쩌고
-                    </p>
+                    <p class="review">
+                        여성 개발자로 성장 🚀
+                    </p>                   
                 </article>
                 <article class="carousel__card">
                     <div class="carousel__image">
-                        <img src="../Images/profile.svg" alt="img" class="carousel__img">
+                        <img src="../Images/me.png" alt="img" class="carousel__img">
                     </div>
 
                     <h4 class="carousel__name">이채연</h4>
@@ -126,13 +102,13 @@
                         <h4 class="carousel__number">5.0</h4>
                     </div>
 
-                    <p>
-                        어쩌고저쩌고
+                    <p class="review">
+                        추천합니다 😊
                     </p>
                 </article>
                 <article class="carousel__card">
                     <div class="carousel__image">
-                        <img src="../Images/profile.svg" alt="img" class="carousel__img">
+                        <img src="../Images/me.png" alt="img" class="carousel__img">
                     </div>
 
                     <h4 class="carousel__name">김상연</h4>
@@ -149,8 +125,8 @@
                         <h4 class="carousel__number">5.0</h4>
                     </div>
 
-                    <p>
-                        어쩌고저쩌고
+                    <p class="review">
+                        배움의 즐거움
                     </p>
                 </article>         
             </div>
@@ -158,7 +134,7 @@
             <div class="carousel__content carousel__reverse">
                 <article class="carousel__card">
                     <div class="carousel__image">
-                        <img src="../Images/profile.svg" alt="img" class="carousel__img">
+                        <img src="../Images/me.png" alt="img" class="carousel__img">
                     </div>
 
                     <h4 class="carousel__name">김수빈</h4>
@@ -175,13 +151,13 @@
                         <h4 class="carousel__number">5.0</h4>
                     </div>
 
-                    <p>
-                        어쩌고저쩌고
+                    <p class="review">
+                        유익해요
                     </p>
                 </article>
                 <article class="carousel__card">
                     <div class="carousel__image">
-                        <img src="../Images/profile.svg" alt="img" class="carousel__img">
+                        <img src="../Images/me.png" alt="img" class="carousel__img">
                     </div>
 
                     <h4 class="carousel__name">김하영</h4>
@@ -198,16 +174,16 @@
                         <h4 class="carousel__number">5.0</h4>
                     </div>
 
-                    <p>
-                        어쩌고저쩌고
+                    <p class="review">
+                        쉽게 배워요
                     </p>
                 </article>
                 <article class="carousel__card">
                     <div class="carousel__image">
-                        <img src="../Images/profile.svg" alt="img" class="carousel__img">
+                        <img src="../Images/me.png" alt="img" class="carousel__img">
                     </div>
 
-                    <h4 class="carousel__name">이채연</h4>
+                    <h4 class="carousel__name">여수민</h4>
 
                     <div class="carousel__rating">
                         <div class="carousel__stars">
@@ -221,16 +197,16 @@
                         <h4 class="carousel__number">5.0</h4>
                     </div>
 
-                    <p>
-                        어쩌고저쩌고
+                    <p class="review">
+                        여성 성장 플랫폼
                     </p>
                 </article>
                 <article class="carousel__card">
                     <div class="carousel__image">
-                        <img src="../Images/profile.svg" alt="img" class="carousel__img">
+                        <img src="../Images/me.png" alt="img" class="carousel__img">
                     </div>
 
-                    <h4 class="carousel__name">김상연</h4>
+                    <h4 class="carousel__name">김영채</h4>
 
                     <div class="carousel__rating">
                         <div class="carousel__stars">
@@ -244,123 +220,145 @@
                         <h4 class="carousel__number">5.0</h4>
                     </div>
 
-                    <p>
-                        어쩌고저쩌고
+                    <p class="review">
+                        여성 친화적!
                     </p>
                 </article>         
             </div>
         </section>
 
+
         <!-- 3. 무한 캐러셀 -->
         <section class="section-combined">
             <div class="header">
-                <h3 class="header-intro">다양한 분야의<br>강의를 들을 수 있어요</h3>
+                <h3 class="header-intro fade-trigger">다양한 분야의<br>강의를 들을 수 있어요</h3>
             </div>
 
-            <div class="wrapper">
-                <div class="item item1"><p>Python</p></div>
-                <div class="item item2"><p>JavaScript</p></div>
-                <div class="item item3"><p>C++</p></div>
-                <div class="item item4"><p>AI</p></div>
-                <div class="item item5"><p>Java</p></div>
-                <div class="item item6"><p>Java</p></div>
-                <div class="item item7"><p>Java</p></div>
-                <div class="item item8"><p>Java</p></div>
+            <div class="wrapper fade-trigger">
+                <div class="item item1">
+                    <div class="item_img">
+                        <img src="../Images/c.png"alt="c++ 강의 썸네일">
+                    </div>
+                    <div>
+                        <p class="lecture-name">c++</p>
+                    </div>
+                </div>
+                <div class="item item2">
+                    <div class="item_img">
+                        <img src="../Images/python.png"alt="python 강의 썸네일">
+                    </div>
+                    <div>
+                        <p class="lecture-name">Python</p>
+                    </div>
+                </div>
+                <div class="item item3">
+                    <div class="item_img">
+                        <img src="../Images/react.png"alt="리액트 강의 썸네일">
+                    </div>
+                    <div>
+                        <p class="lecture-name">React.js</p>
+                    </div>
+                </div>
+                <div class="item item4">
+                    <div class="item_img">
+                        <img src="../Images/spring.png"alt="코틀린 강의 썸네일">
+                    </div>
+                    <div>
+                        <p class="lecture-name">Java to kotlin</p>
+                    </div>
+                </div>
+                <div class="item item5">
+                    <div class="item_img">
+                        <img src="../Images/ai.png"alt="스프링 강의 썸네일">
+                    </div>
+                    <div>
+                        <p class="lecture-name">Spring</p>
+                    </div>
+                </div>
+                <div class="item item6">
+                    <div class="item_img">
+                        <img src="../Images/c.png"alt="데이터베이스 강의 썸네일">
+                    </div>
+                    <div>
+                        <p class="lecture-name">DataBase</p>
+                    </div>
+                </div>
+                <div class="item item7">
+                    <div class="item_img">
+                        <img src="../Images/react.png"alt="웹 강의 썸네일">
+                    </div>
+                    <div>
+                        <p class="lecture-name">Responsive Web</p>
+                    </div>
+                </div>
+                <div class="item item8">
+                    <div class="item_img">
+                        <img src="../Images/ai.png"alt="커머스 강의 썸네일">
+                    </div>
+                    <div>
+                        <p class="lecture-name">commerce basic</p>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- 4. 스크롤 애니메이션 -->
             <section class="scroll-section">
                 <div class="left-fixed">
-                    <h3 class="scroll-section__intro">시작부터 <br> 성장까지 쉬워집니다</h3>
+                    <h3 class="scroll-section__intro fade-trigger">시작부터 <br> 성장까지 쉬워집니다</h3>
                 </div>
 
                 <div class="right-scroll">
-                    <div class="box"><h2>Content</h2></div>
-                    <div class="box"><h2>Content</h2></div>
-                    <div class="box"><h2>Content</h2></div>
+                    <div class="box">
+                        <div class="box-image">
+                            <img src="../Images/main1.png" alt="커뮤니티 기능 소개 사진">
+                        </div>
+                        <div class="box-text">
+                            <p class="box-text__intro">늘 함께 성장합니다</p>
+                            <p class="box-text__detail">활발한 커뮤니티에서<br>경험을 나눠보세요</p>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-image">
+                            <img src="../Images/main2.png" alt="커뮤니티 기능 소개 사진">
+                        </div>
+                        <div class="box-text">
+                            <p class="box-text__intro">늘 멘토와 함께합니다</p>
+                            <p class="box-text__detail">여성 개발자를 위한 <br> 맞춤형 멘토링을 제공합니다</p>
+                        </div>
+                    </div>
+                    <div class="box">
+                        <div class="box-image">
+                            <img src="../Images/main3.png" alt="커뮤니티 기능 소개 사진">
+                        </div>
+                        <div class="box-text">
+                            <p class="box-text__intro">늘 성장을 기록합니다</p>
+                            <p class="box-text__detail">기록이 실력을 만든다 <br> 마이페이지에서 성장 흐름을 확인하세요</p>
+                        </div>
+                    </div>
                 </div>
             </section>
 
         <!-- 5. 마지막 엔딩 -->
         <section class="ending">
-            <h3 class="ending__comment">처음은 용기 있게, 성장을 단단하게</h3>
-            <h3 class="ending__comment">여성 개발자의 여정은 NeulIT에서 시작하세요!</h3>
+            <div class="ending__intro">
+                <h3 class="ending__comment fade-trigger">처음은 용기 있게, 성장을 단단하게 <br> 여성 개발자의 여정은 NeulIT에서 시작하세요!</h3>
+            </div>
+            <div>
+                <a href="../Login/13_NeulIt_Login.html" class="start-btn fade-trigger">시작하기</a>
+            </div>
         </section>
-
     </div>
 
-
-
     <!-- 스크립트 -->
-    <script>
-        // 1. 메인 타이틀 내용
-        const slideText = document.querySelector(".title-slide");
-        const messages = [
-            " 여정을 함께해요",
-            " 시작을 응원해요",
-            " 지식을 연결해요"
-        ];
+    <script src="13_NeulIt_Main.js"></script>
 
-        let index = 1;
-
-        function changeSlideText() {
-            slideText.classList.remove("show");
-
-            setTimeout(() => {
-                slideText.textContent = messages[index];
-                slideText.classList.add("show");
-
-                index = (index + 1) % messages.length;
-            },1000);
-        }
-
-        setTimeout(() => {
-            slideText.classList.add("show");
-        }, 300); 
-
-        setTimeout(() => {
-            setInterval(changeSlideText, 3000);
-        },3000);
-        
-
-        //2. 메인 리뷰 캐러셀
-        const tracks = document.querySelectorAll('.carousel__content')
-
-        tracks.forEach(track => {
-            const cards = [...track.children]
-
-            for (const card of cards) {
-                track.appendChild(card.cloneNode(true))
-            }
-        })
-
-
-        // 3. 스크롤 애니메이션(box)
-        const boxes = document.querySelectorAll('.box');
-
-        function checkBoxes() {
-            const trigger = window.innerHeight * 0.7;
-
-            boxes.forEach(box => {
-                const top = box.getBoundingClientRect().top;
-                if (top < trigger) {
-                    box.classList.add("show");
-                } else {
-                    box.classList.remove("show");
-                }
-            });
-        }
-
-        window.addEventListener("scroll", checkBoxes);
-        checkBoxes();
-    </script>
 
     <!-- 푸터 -->
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-top">
-                <img src="../Images/footer_logo.PNG" alt="NEULIT 로고" class="footer-logo">
+                <img src="../Images/footer_logo.PNG" alt="로고" class="footer-logo">
             </div>
             <div class="footer-info">
                 <p>(주)늘잇 | 숙명여자대학교 2025학년도 2학기 웹프로그래밍 13팀 기말과제</p>

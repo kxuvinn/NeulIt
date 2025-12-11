@@ -58,3 +58,27 @@ function checkBoxes() {
 
 window.addEventListener("scroll", checkBoxes);
 checkBoxes();
+
+
+// 페이드인 공통 요소 적용
+const fades = document.querySelectorAll('.fade-trigger');
+
+function checkFadeElements() {
+    const trigger = window.innerHeight * 0.85;
+
+    fades.forEach(el => {
+        const top = el.getBoundingClientRect().top;
+
+        if (top < trigger) {
+            el.classList.add("show");
+        }
+    });
+}
+
+/* 기존 box 등장 함수와 함께 실행 */
+window.addEventListener("scroll", () => {
+    checkFadeElements();
+    checkBoxes();
+});
+
+checkFadeElements();
