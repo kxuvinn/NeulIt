@@ -1,0 +1,747 @@
+/*Community Page 공통*/
+* {
+    box-sizing: border-box;
+}
+
+body {
+    padding-top: 80px;
+    margin:0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    padding-top: 80px;
+    margin:0;
+}
+/* 네비게이션 바 */
+.nav-container {
+    position: fixed;
+    display: flex;
+    top: 0;
+    left: 0;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #ccc;
+    background: #fff;
+    z-index: 1000;
+}
+
+.menu label {
+    display: block;
+    margin: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.menu input {
+    display: none;
+}
+
+.menu input:checked + label a {
+    font-weight: bold;
+    color: #ec8201;
+}
+
+.menu label:hover a {color: #777777;}
+
+.nav-container .menu a {
+    text-decoration: none;
+    color: #333333;
+    font-weight: bold;
+}
+
+.nav-container .menu {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo {height: 40px;}
+
+.icon {
+    margin: 0px 10px;
+    cursor: pointer;
+}
+
+.icon:hover {opacity: 0.7;}
+
+/* 프로필 드롭다운 박스 */
+.profile-dropdown-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.profile-menu-box {
+    display: none;
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    width: 200px; 
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1001; 
+    padding: 10px 0;
+}
+
+.profile-menu-box.active {
+    display: block; 
+}
+
+.profile-menu-box a, 
+.profile-menu-box button {
+    display: block;
+    width: 100%;
+    padding: 10px 15px;
+    font-size: 14px;
+    color: #333;
+    text-decoration: none;
+    background: none;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+.profile-menu-box a:hover, 
+.profile-menu-box button:hover {
+    background-color: #f5f5f5;
+}
+
+.menu-item-header {
+    font-weight: 700;
+    color: #ec8201;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+}
+
+.arrow {
+    font-size: 12px;
+    font-weight: 900;
+    margin-left: 80px;
+    color: #888;
+}
+
+.dropdown-profile-img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 10px;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
+.profile-menu-box hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 5px 0;
+}
+
+.logout-btn {
+    font-weight: 500;
+}
+
+
+/* 메뉴 라벨 */
+.menu label {
+    display: block;
+    margin: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* 메뉴 input 숨김 */
+.menu input {
+    display: none;
+}
+
+/* 선택된 메뉴 스타일 */
+.menu input:checked + label a {
+    font-weight: bold;
+    color: #ec8201;
+}
+
+/* 메뉴 hover 효과 */
+.menu a:hover {
+    color: #777777;
+}
+
+/* 메뉴 링크 스타일 */
+.nav-container .menu a {
+    text-decoration: none;
+    color: #333333;
+    font-weight: bold;
+}
+
+/* 메뉴 정렬 중앙 */
+.nav-container .menu {
+    display: flex;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 로고 크기 */
+.logo {
+    height: 40px;
+}
+
+/* 아이콘 설정 */
+.icon {
+    margin: 0px 10px;
+    cursor: pointer;
+}
+
+/* 아이콘 hover 효과 */
+.icon:hover {
+    opacity: 0.7;
+}
+
+/* 푸터 */
+.footer {
+    background: #2f3640;
+    text-align: center;
+    font-size: 13px;
+    padding: 70px 0 90px;
+    margin-top: 60px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-top {
+    margin-bottom: 15px;
+}
+
+.footer-logo {
+    display: block;
+    height: 28px;
+    margin: 0 auto;
+}
+
+.footer-info p {
+    margin: 4px 0;
+    color: #bbb;
+    line-height: 1.6;
+}
+
+/* 모바일 공통 */
+@media (max-width: 768px) {
+    img {
+        max-width: 100%;
+    }
+}
+
+/* 목록 페이지 전용 */
+body.clip-list-page .clip-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 100px;
+}
+
+
+/* -------------------- */
+/*   자동완성 검색창 UI  */
+/* -------------------- */
+
+.lecture-search {
+    position: relative;
+    display: inline-block;
+}
+
+.autocomplete {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    margin-top: 4px;
+    padding: 0;
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+}
+
+.autocomplete li {
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.autocomplete li:hover {
+    background-color: #f2f2f2;
+}
+
+/* 검색창 전체 박스 */
+.lecture-search {
+    margin: 20px auto 10px auto;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 50vh;
+    height: 53px;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+/* 텍스트 입력창 */
+.lecture-search input[type="text"] {
+    border: none;
+    outline: none;
+    width: 40vh;
+    height: 35px;
+    color: gray;
+    font-size: 15px;
+}
+
+/* 자동완성 리스트 */
+.autocomplete {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    width: 50vh;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-top: none;
+    max-height: 160px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+}
+
+/* 자동완성 리스트 개별 항목 */ 
+.autocomplete li {
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* hover 시 강조 */
+.autocomplete li:hover {
+    background-color: #f2f2f2;
+}
+
+#searchInput {
+    color: #000;
+}
+
+#searchInput::placeholder {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.35s ease;
+}
+
+#searchInput.show::placeholder {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 페이지 이동 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 40px 0;
+}
+
+body.clip-list-page .clip-info h3.read {
+    border-bottom: 1.5px solid #808080; 
+    color: #808080; 
+    display: inline-block; 
+    line-height: 1;
+}
+
+/* 정렬 바 */
+body.clip-list-page .search-sort-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+body.clip-list-page .sort-box select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* 클립 목록 */
+body.clip-list-page .clip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px; 
+    max-width: 1000px; 
+    margin: 0 auto; 
+}
+
+body.clip-list-page .clip-item {
+    display: flex;
+    background: #fff;
+    border-radius: 10px; 
+    overflow: hidden;
+    box-shadow: none; 
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+}
+
+body.clip-list-page .clip-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+}
+
+body.clip-list-page .clip-info {
+    padding: 30px; 
+    flex: 1;
+}
+
+body.clip-list-page .clip-info h3 {
+    font-size: 20px; 
+    margin-bottom: 10px;
+}
+
+body.clip-list-page .clip-info p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* 썸네일 */
+body.clip-list-page .clip-thumb {
+    width: 280px; 
+    height: 220px; 
+    flex-shrink: 0;
+    overflow: hidden;
+    padding: 0; 
+    background-color: transparent; 
+    box-shadow: none; 
+    border-radius: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body.clip-list-page .clip-thumb img {
+    max-width: 90%; 
+    max-height: 90%; 
+    width: auto;
+    height: auto;
+    object-fit: contain; 
+    border-radius: 10px;
+}
+
+/* 목록 페이지 모바일 */
+@media (max-width: 768px) {
+    body.clip-list-page .clip-list {
+        max-width: none;
+    }
+    
+    body.clip-list-page .clip-item {
+        flex-direction: column;
+    }
+
+    body.clip-list-page .clip-info {
+        padding: 20px; 
+    }
+
+    body.clip-list-page .clip-thumb {
+        width: 100%;
+        height: 220px;
+        padding: 0;
+        border-radius: 0;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+    }
+    
+    body.clip-list-page .clip-thumb img {
+        border-radius: 10px;
+        border-top-left-radius: 10px;
+        border-top-right-radius: 10px;
+    }
+}
+
+/* 상세 페이지 전용 */
+body.clip-detail-page main {
+    max-width: 1200px;
+    margin: 20px auto;
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+/* 메인 콘텐츠 */
+body.clip-detail-page .content {
+    flex: 3;
+    background: #fff;
+    padding: 30px 50px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body.clip-detail-page .content .clip-thumb {
+    width: 100%;
+    max-height: 450px;
+    margin-bottom: 20px;
+}
+
+body.clip-list-page .clip-info h3.read {
+    border-bottom: 1px solid #808080; 
+    color: #808080; 
+    display: inline-block; 
+    padding-bottom: 0px; 
+    line-height: 1.0; 
+}
+
+body.clip-detail-page h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+body.clip-detail-page h2 {
+    font-size: 24px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+body.clip-detail-page p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+body.clip-detail-page .back-btn { 
+    display: inline-block; 
+    margin-bottom: 20px; 
+    padding: 10px 20px; 
+    background: #ec8201; 
+    color: #fff; 
+    border-radius: 5px; 
+    font-weight: bold; 
+    text-decoration: none; 
+    transition: background-color 0.3s; 
+} 
+
+body.clip-detail-page .back-btn:hover { background-color: #ff9f3c; }
+
+/* 사이드바 */
+body.clip-detail-page .sidebar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+body.clip-detail-page .sidebar h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* 동영상 영역 */
+body.clip-detail-page .video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 5px;
+}
+
+/* 뉴스 박스 */
+body.clip-detail-page .news {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+body.clip-detail-page .news a {
+    color: #333;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+    text-decoration: none; 
+}
+
+body.clip-detail-page .news p {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+}
+
+/* 상세 페이지 모바일 */
+@media (max-width: 768px) {
+    body.clip-detail-page main {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    body.clip-detail-page .content,
+    body.clip-detail-page .sidebar {
+        width: 100%;
+    }
+
+    body.clip-detail-page .clip-thumb {
+        max-height: 250px;
+    }
+
+    body.clip-detail-page .video {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* 상세페이지 전용 푸터 */
+body.clip-detail-page .footer {
+    padding: 50px 0 60px !important;
+    margin-top: 60px !important;
+}
+
+body.clip-detail-page .footer-container {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+body.clip-detail-page .footer-top {
+    margin-bottom: 15px !important;
+}
+
+body.clip-detail-page .footer-logo {
+    display: block !important;
+    height: 28px !important;
+    margin: 0 auto !important;
+}
+
+body.clip-detail-page .footer-info p {
+    margin: 4px 0 !important;
+    color: #bbb !important;
+    line-height: 1.6 !important;
+}
+
+/* 댓글 섹션 */
+.comments-section {
+    margin-top: 30px;
+}
+
+.comments-section h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.comment-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.comment-box textarea {
+    width: 100%;
+    min-height: 60px; 
+    padding: 8px;      
+    border-radius: 6px; 
+    border: 1px solid #ccc;
+    resize: vertical;
+    font-size: 14px;
+}
+
+.comment-box button {
+    width: 100px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 6px; 
+    cursor: pointer;
+    background: #ec8201;
+    color: #fff;
+    font-weight: bold;
+}
+
+.comment-box button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+#commentList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#commentList li {
+    padding: 2px 6px;
+    margin-bottom: 3px;
+    background: #f9f9f9;
+    border-radius: 4px;
+    word-break: break-word;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+#commentList li strong {
+    display: inline-block;
+    font-size: 12px;
+    margin-bottom: 0;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+
+/* 페이지 이동 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 40px 0;
+}
+
+/* radio 숨기기 */
+.pagination input[type="radio"] {
+    display: none;
+}
+
+/* 기본 버튼 스타일 */
+.pagination label {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: #333;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* hover 시 색상 변경 */
+.pagination label:hover {
+    background-color: #ff9f3c;
+    color: white;
+    border-color: #ff9f3c;
+}
+
+/* 클릭된 (checked) 상태 유지 */
+.pagination input[type="radio"]:checked + label {
+    background-color: #ec8201;
+    color: white;
+    border-color: #ec8201;
+}
