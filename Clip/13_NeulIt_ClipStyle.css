@@ -255,69 +255,122 @@ body.clip-list-page .clip-container {
     padding: 0 100px;
 }
 
-/* 검색창 */
-body.clip-list-page .lecture-search {
+
+/* -------------------- */
+/*   자동완성 검색창 UI  */
+/* -------------------- */
+
+.lecture-search {
+    position: relative;
+    display: inline-block;
+}
+
+.autocomplete {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    margin-top: 4px;
+    padding: 0;
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+}
+
+.autocomplete li {
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.autocomplete li:hover {
+    background-color: #f2f2f2;
+}
+
+/* 검색창 전체 박스 */
+.lecture-search {
     margin: 20px auto 10px auto;
     border-radius: 8px;
     border: 1px solid #ccc;
-    width: 55vh;
-    height: 45px;
+    width: 50vh;
+    height: 53px;
     background-color: #fff;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 10px;
-    padding: 0 10px;
-
-   
     position: relative;
 }
 
-body.clip-list-page .lecture-search input[type="text"] {
-    flex: 1;
+/* 텍스트 입력창 */
+.lecture-search input[type="text"] {
     border: none;
     outline: none;
-    font-size: 14px;
+    width: 40vh;
+    height: 35px;
+    color: gray;
+    font-size: 15px;
 }
 
-body.clip-list-page .lecture-search input[type="image"] {
-    width: 24px;
-    height: 24px;
-    cursor: pointer;
-}
-
-/* 검색 자동완성 (Autocomplete)*/
-body.clip-list-page .autocomplete {
-    position: absolute;
-    top: 48px;
-    left: 0;
-    width: 100%;
-    background: #fff;
-    border: 1px solid #ddd;
-    border-top: none;
-    border-radius: 0 0 8px 8px;
+/* 자동완성 리스트 */
+.autocomplete {
     list-style: none;
-    margin: 0;
     padding: 0;
-    max-height: 210px;
+    margin: 0;
+    position: absolute;
+    width: 50vh;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-top: none;
+    max-height: 160px;
     overflow-y: auto;
     display: none;
-    z-index: 9999;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    z-index: 1000;
 }
 
-body.clip-list-page .autocomplete li {
-    padding: 10px 12px;
-    font-size: 14px;
-    color: #333;
+/* 자동완성 리스트 개별 항목 */ 
+.autocomplete li {
+    padding: 10px;
     cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
-body.clip-list-page .autocomplete li:hover {
-    background: #f6f6f6;
+/* hover 시 강조 */
+.autocomplete li:hover {
+    background-color: #f2f2f2;
+}
+
+#searchInput {
+    color: #000;
+}
+
+#searchInput::placeholder {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.35s ease;
+}
+
+#searchInput.show::placeholder {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 페이지 이동 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 40px 0;
+}
+
+body.clip-list-page .clip-info h3.read {
+    border-bottom: 1.5px solid #808080; 
+    color: #808080; 
+    display: inline-block; 
+    line-height: 1;
 }
 
 /* 정렬 바 */
@@ -339,7 +392,6 @@ body.clip-list-page .clip-list {
     display: flex;
     flex-direction: column;
     gap: 20px; 
-    
     max-width: 1000px; 
     margin: 0 auto; 
 }
@@ -352,6 +404,8 @@ body.clip-list-page .clip-item {
     box-shadow: none; 
     cursor: pointer;
     transition: transform 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
 }
 
 body.clip-list-page .clip-item:hover {
@@ -444,7 +498,7 @@ body.clip-detail-page main {
 body.clip-detail-page .content {
     flex: 3;
     background: #fff;
-    padding: 30px;
+    padding: 30px 50px;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
@@ -453,6 +507,14 @@ body.clip-detail-page .content .clip-thumb {
     width: 100%;
     max-height: 450px;
     margin-bottom: 20px;
+}
+
+body.clip-list-page .clip-info h3.read {
+    border-bottom: 1px solid #808080; 
+    color: #808080; 
+    display: inline-block; 
+    padding-bottom: 0px; 
+    line-height: 1.0; 
 }
 
 body.clip-detail-page h1 {
@@ -483,6 +545,7 @@ body.clip-detail-page .back-btn {
     text-decoration: none; 
     transition: background-color 0.3s; 
 } 
+
 body.clip-detail-page .back-btn:hover { background-color: #ff9f3c; }
 
 /* 사이드바 */
@@ -574,6 +637,7 @@ body.clip-detail-page .footer-info p {
     color: #bbb !important;
     line-height: 1.6 !important;
 }
+
 /* 댓글 섹션 */
 .comments-section {
     margin-top: 30px;
@@ -639,4 +703,45 @@ body.clip-detail-page .footer-info p {
     margin-bottom: 0;
     font-weight: bold;
     line-height: 1.2;
+}
+
+
+/* 페이지 이동 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 40px 0;
+}
+
+/* radio 숨기기 */
+.pagination input[type="radio"] {
+    display: none;
+}
+
+/* 기본 버튼 스타일 */
+.pagination label {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: #333;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* hover 시 색상 변경 */
+.pagination label:hover {
+    background-color: #ff9f3c;
+    color: white;
+    border-color: #ff9f3c;
+}
+
+/* 클릭된 (checked) 상태 유지 */
+.pagination input[type="radio"]:checked + label {
+    background-color: #ec8201;
+    color: white;
+    border-color: #ec8201;
 }

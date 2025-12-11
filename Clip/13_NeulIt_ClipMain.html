@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>클립 목록페이지</title>
-  <link rel="stylesheet" href="13_NeulIt_ClipStyle.css">
-  <link rel="stylesheet" href="../13_NeulIt_style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>클립 목록페이지</title>
+    <link rel="stylesheet" href="13_NeulIt_ClipStyle.css">
+    <link rel="stylesheet" href="../13_NeulIt_style.css">
 </head>
 <body class="clip-list-page">
 
+    <!--헤더-->
     <header>
         <nav class="nav-container">
             <a href="../Lecture/13_NeulIt_LectureMain.html"><img src="../Images/main_logoicon.png" alt="로고" class="logo"></a>
@@ -19,7 +20,7 @@
                 <input type="radio" id="mentoring" name="nav" value="mentoring">
                 <label for="mentoring"><a href="../Mentoring/13_NeulIt_MentoringMain.html">멘토링</a></label>
 
-                <input type="radio" id="community" name="nav" value="community" >
+                <input type="radio" id="community" name="nav" value="community">
                 <label for="community"><a href="../Community/13_NeulIt_CommunityMain.html">커뮤니티</a></label>
 
                 <input type="radio" id="clip" name="nav" value="clip" checked>
@@ -49,17 +50,18 @@
         </nav>
     </header>
 
+    <!--검색창-->
+    <div class="lecture-search">
+        <input id="searchInput" type="text" name="text" placeholder="📣 도전하는 것을 망설이지 마세요!">
+        <input type="image" src="../Images/search.svg" alt="검색 로고">
+        
+        <!-- 자동완성 리스트 -->
+        <ul id="autocomplete-list" class="autocomplete"></ul>
+    </div>
+
     <main class="clip-container">
-
-        <div class="lecture-search">
-            <input type="text" placeholder="검색">
-            <input type="image" src="../Images/search.png" alt="검색 로고">
-            <ul id="autocomplete-list" class="autocomplete"></ul>
-        </div>
-
         <div class="search-sort-bar">
             <div class="sort-box">
-                <label for="sort">정렬:</label>
                 <select id="sort">
                     <option value="recent">최신순</option>
                     <option value="popular">인기순</option>
@@ -92,7 +94,7 @@
                     <p>👁️조회수 9800 · 👍좋아요 290</p>
                 </div>
                 <div class="clip-thumb">
-                    <img src="../Images/html+css.png" alt="HTML+CSS">
+                    <img src="../Images/spring.png" alt="HTML+CSS">
                 </div>
             </article>
 
@@ -143,18 +145,34 @@
                     <img src="../Images/spring.png" alt="Spring">
                 </div>
             </article>
-
         </section>
-
     </main>
+
+    <!-- 페이지 이동 -->
+    <div class="pagination">
+        <input type="radio" id="page1" name="page" checked>
+        <label for="page1">1</label>
+
+        <input type="radio" id="page2" name="page">
+        <label for="page2">2</label>
+
+        <input type="radio" id="page3" name="page">
+        <label for="page3">3</label>
+
+        <input type="radio" id="page4" name="page">
+        <label for="page4">4</label>
+
+        <input type="radio" id="page5" name="page">
+        <label for="page5">5</label>
+    </div>
 
     <footer class="footer">
         <div class="footer-container">
             <div class="footer-top">
-                <img src="../Images/footer_logo.PNG" alt="Inflearn 로고" class="footer-logo">
+                <img src="../Images/footer_logo.PNG" alt="로고" class="footer-logo">
             </div>
             <div class="footer-info">
-                <p>(주)늘잇 | 숙명여자대학교 2025학년도 2학기 웹프로그래밍 13팀 중간과제</p>
+                <p>(주)늘잇 | 숙명여자대학교 2025학년도 2학기 웹프로그래밍 13팀 기말과제</p>
                 <p>2415028 김수빈 | 2413954 김영채 | 2414801 김하영 | 2411041 이채연 | 2110359 여수민</p>
                 <p>© NEULIT. ALL RIGHTS RESERVED</p>
             </div>
@@ -162,5 +180,6 @@
     </footer>
 
     <script src="13_NeulIt_ClipScript.js"></script>
+    <script src="../13_NeulIt_dropdown.js"></script>
 </body>
 </html>

@@ -52,7 +52,6 @@ function handleLogout() {
    페이지 초기화
 ------------------------- */
 document.addEventListener("DOMContentLoaded", async () => {
-    // 사용자 인증 처리
     const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
     const loggedInUser = localStorage.getItem('loginUser');
     let userName = loggedInUser || 'guest';
@@ -76,17 +75,71 @@ document.addEventListener("DOMContentLoaded", async () => {
     const logoutBtn = document.getElementById('logoutButton');
     if (logoutBtn) logoutBtn.onclick = handleLogout;
 
-    // 페이지 구분 및 초기화
     const isMainPage = document.querySelector(".clip-list") !== null;
     const isDetailPage = document.querySelector(".content") !== null;
 
     if (isMainPage) initMainPage();
     if (isDetailPage) initDetailPage();
 
-    // 댓글 기능
+    /* --------------------------------------
+       댓글 기능 (작성자만 삭제 + localStorage)
+    -------------------------------------- */
     const commentInput = document.getElementById("commentInput");
     const postCommentBtn = document.getElementById("postComment");
     const commentList = document.getElementById("commentList");
+
+    let savedComments = JSON.parse(localStorage.getItem("comments") || "[]");
+
+    function renderComments() {
+        commentList.innerHTML = "";
+
+        savedComments.forEach((c, index) => {
+            const li = document.createElement("li");
+            li.style.display = "flex";
+            li.style.justifyContent = "space-between";
+            li.style.alignItems = "center";
+            li.style.padding = "12px 20px"; // 양옆 여백 강화
+            li.style.background = "#fafafa";
+            li.style.borderRadius = "10px";
+            li.style.marginBottom = "10px";
+
+            const left = document.createElement("div");
+
+            const author = document.createElement("strong");
+            author.textContent = c.author;
+
+            const content = document.createElement("p");
+            content.textContent = c.text;
+            content.style.margin = "6px 0 0";
+
+            left.appendChild(author);
+            left.appendChild(content);
+
+            // 삭제 버튼 (작성자 본인일 때만 표시)
+            let deleteText = document.createElement("span");
+
+            if (c.author === userName) {
+                deleteText.textContent = "삭제";
+                deleteText.style.fontSize = "12px";
+                deleteText.style.color = "#777";
+                deleteText.style.textDecoration = "underline";
+                deleteText.style.cursor = "pointer";
+
+                deleteText.addEventListener("click", () => {
+                    savedComments.splice(index, 1);
+                    localStorage.setItem("comments", JSON.stringify(savedComments));
+                    renderComments();
+                });
+            }
+
+            li.appendChild(left);
+            li.appendChild(deleteText);
+
+            commentList.appendChild(li);
+        });
+    }
+
+    if (commentList) renderComments();
 
     if (isLoggedIn && commentInput && postCommentBtn) {
         commentInput.disabled = false;
@@ -94,27 +147,65 @@ document.addEventListener("DOMContentLoaded", async () => {
         postCommentBtn.disabled = false;
 
         postCommentBtn.addEventListener("click", () => {
-            const commentText = commentInput.value.trim();
-            if (commentText) {
-                const li = document.createElement("li");
+            const text = commentInput.value.trim();
+            if (!text) return;
 
-                const author = document.createElement("strong");
-                author.textContent = userName || "NeulIT";
+            const newComment = {
+                author: userName,
+                text: text
+            };
 
-                const content = document.createElement("p");
-                content.textContent = commentText;
+            savedComments.push(newComment);
+            localStorage.setItem("comments", JSON.stringify(savedComments));
 
-                li.appendChild(author);
-                li.appendChild(document.createElement("br"));
-                li.appendChild(content);
-
-                commentList.appendChild(li);
-                commentInput.value = "";
-            }
+            commentInput.value = "";
+            renderComments();
         });
     }
+
 });
 
+/* ---------------------------------------------------
+        4) 검색 placeholder 애니메이션  
+    --------------------------------------------------- */
+
+    if (searchInput) { 
+        const placeholders = [
+            "📘 알고리즘 완전 정복!",
+            "🔥 새로운 기술을 배워볼까요?",
+            "💡 실력이 느는 순간을 경험하세요!"
+        ];
+
+        let phIndex = 0;
+        let phTimer = null;
+
+        function startPlaceholderAnimation() {
+            stopPlaceholderAnimation(); // 중복 방지
+            phTimer = setInterval(() => {
+                searchInput.classList.remove("show");
+                setTimeout(() => {
+                    searchInput.placeholder = placeholders[phIndex];
+                    phIndex = (phIndex + 1) % placeholders.length;
+                    searchInput.classList.add("show");
+                }, 300);
+            }, 2000);
+        }
+
+        function stopPlaceholderAnimation() {
+            if (phTimer) clearInterval(phTimer);
+            searchInput.classList.add("show");
+        }
+
+        searchInput.classList.add("show");
+        startPlaceholderAnimation();
+
+        searchInput.addEventListener("input", stopPlaceholderAnimation);
+        searchInput.addEventListener("focus", stopPlaceholderAnimation);
+        searchInput.addEventListener("blur", () => {
+            if (!searchInput.value.trim()) startPlaceholderAnimation();
+        });
+    }
+    
 /* -------------------------
    메인 페이지 초기화
 ------------------------- */
@@ -124,16 +215,23 @@ function initMainPage() {
     if (!clipList) return;
 
     const readData = JSON.parse(sessionStorage.getItem("clip_read") || "{}");
+
     const clipsArray = Array.from(clipItems);
     const sortSelect = document.getElementById("sort");
 
     clipsArray.forEach((item, idx) => {
         const id = item.dataset.id || idx;
+        const titleElement = item.querySelector('h3');
 
-        if (readData[id]) item.style.opacity = "0.5";
+        if (readData[id] && titleElement) {
+            titleElement.classList.add('read');
+        }
 
         item.addEventListener("click", () => {
-            item.style.opacity = "0.5";
+            if (titleElement) {
+                titleElement.classList.add('read');
+            }
+            
             readData[id] = true;
             sessionStorage.setItem("clip_read", JSON.stringify(readData));
         });
@@ -165,7 +263,6 @@ function initDetailPage() {
     pdfContainer.style.marginTop = "10px";
     contentArea.appendChild(pdfContainer);
 
-    // PDF 다운로드 버튼
     const pdfBtn1 = document.createElement("button");
     pdfBtn1.textContent = "📥 PDF 다운로드";
     stylePdfButton(pdfBtn1);
