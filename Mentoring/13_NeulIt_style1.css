@@ -1,0 +1,365 @@
+html, body {
+    height: 100%;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 1200px) 1fr;
+    column-gap: 24px;
+    padding: 0 12px;
+}
+
+.content {
+    grid-column: 2;
+    min-width: 0;
+}
+
+.mentor-list-header h2 {
+    font-size: 38px;
+}
+
+.mentor-list-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.mentor-filter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px; 
+    margin: 20px 0 50px 0; 
+    flex-wrap: wrap; 
+}
+
+.filter-btn {
+    border: 1px solid #ddd;
+    border-radius: 25px; 
+    background-color: white;
+    padding: 8px 18px; 
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500; 
+    transition: all 0.2s; 
+    color: inherit; 
+}
+
+.filter-btn:hover {
+    background-color: #ff9f3c; 
+    color: white;
+    border-color: #ff9f3c;
+}
+
+.filter-btn.active {
+    background-color: #ec8201; 
+    color: white;
+    border-color: #ec8201;
+}
+
+/* 멘토 카드 리스트 */
+.mentor-list-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 300px); /* 한 줄 최대 4개 */
+    justify-content: center; /* 가운데 정렬 */
+    gap: 35px 40px; /* 세로/가로 간격 */
+}
+
+/* 숨김 처리 */
+.card2.hidden {
+    display: none !important;
+}
+
+/* -------------------- */
+/*     멘토 카드 card2   */
+/* -------------------- */
+
+.card2 {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 25px 19px;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.04);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+    width: 300px;
+}
+
+.inner2 {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card2:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.card2 .outer2 {
+    position: absolute;
+    top: 30px; 
+    left: 20px;
+    width: 65px; 
+    height: 65px;
+    overflow: hidden;
+    margin: 0;
+    border-radius: 50%;
+}
+
+.card2 .outer2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.mentor-top2 {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 4px;
+    margin-left: 85px; 
+    margin-top: 5px;
+}
+
+.name2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.job2 {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 2px;
+}
+
+.company2 {
+    font-size: 12px;
+    color: #ec8201;
+}
+
+.mentor-bottom2 {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.explain2 {
+    font-size: 13px;
+    color: #4b5563;
+    line-height: 1.5;
+    margin: 6px 0;
+    padding: 15px;
+
+    height: 60px;}
+
+.low {
+    margin-bottom: 5px;
+}
+
+.meta-rating2 {
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    color: #4b5563;
+}
+
+.star2 {
+    color: #f59e0b;
+    font-size: 13px;
+}
+
+.student-count2 {
+    color: #6b7280;
+}
+
+.mentor-tags2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+}
+
+.mentor-tags2 span {
+    font-size: 11px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.mentor-price2 {
+    margin-top: 5px;
+    text-align: right;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.mentor-price2 .duration2 {
+    font-size: 11px;
+    font-weight: 400;
+    color: #6b7280;
+    margin-left: 4px;
+}
+
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .mentor-list-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
+/* -------------------- */
+/*   자동완성 검색창 UI  */
+/* -------------------- */
+
+.lecture-search {
+    position: relative;
+    display: inline-block;
+}
+
+.autocomplete {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border: 1px solid #ddd;
+    margin-top: 4px;
+    padding: 0;
+    list-style: none;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+}
+
+.autocomplete li {
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.autocomplete li:hover {
+    background-color: #f2f2f2;
+}
+
+/* 검색창 전체 박스 */
+.lecture-search {
+    margin: 20px auto 10px auto;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    width: 50vh;
+    height: 53px;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative; 
+}
+
+/* 텍스트 입력창 */
+.lecture-search input[type="text"] {
+    border: none;
+    outline: none;
+    width: 40vh;
+    height: 35px;
+    color: gray;
+    font-size: 15px;
+}
+
+/* 자동완성 리스트 */
+.autocomplete {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    width: 50vh;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-top: none;
+    max-height: 160px;
+    overflow-y: auto;
+    display: none;
+    z-index: 1000;
+}
+
+/* 자동완성 리스트 개별 항목 */ 
+.autocomplete li {
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* hover 시 강조 */
+.autocomplete li:hover {
+    background-color: #f2f2f2;
+}
+
+#searchInput {
+    color: #000;
+}
+
+#searchInput::placeholder {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.35s ease;
+}
+
+#searchInput.show::placeholder {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 페이지 이동 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 40px 0;
+}
+
+/* radio 숨기기 */
+.pagination input[type="radio"] {
+    display: none;
+}
+
+/* 기본 버튼 스타일 */
+.pagination label {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: #333;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* hover 시 색상 변경 */
+.pagination label:hover {
+    background-color: #ff9f3c;
+    color: white;
+    border-color: #ff9f3c;
+}
+
+/* 클릭된 (checked) 상태 유지 */
+.pagination input[type="radio"]:checked + label {
+    background-color: #ec8201;
+    color: white;
+    border-color: #ec8201;
+}
