@@ -93,7 +93,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     const purchasedKey = "purchased_neulit";
     const cartButtons = document.querySelectorAll(".cart");
 
-    // 🔸 항상 "user.json + localStorage"를 합친 구매 목록을 사용
     function getPurchasedAll() {
         const localPurchased = JSON.parse(localStorage.getItem(purchasedKey) || "[]");
         return Array.from(new Set([...localPurchased, ...purchasedFromUser]));
