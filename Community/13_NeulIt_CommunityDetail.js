@@ -105,7 +105,6 @@ async function renderPostDetail() {
 
     const loginUser = loadCurrentUser();
     const loginId = loginUser?.username;
-    const loginName = loginUser?.name;
 
     const container = document.getElementById("detail-container");
     const postId = Number(localStorage.getItem("selectedPostId"));
@@ -125,7 +124,7 @@ async function renderPostDetail() {
         return;
     }
 
-    const isMyPost = true;
+    const isMyPost = post.userId === loginId;
 
     const statusClass = post.status === "해결됨" ? "resolved" : "unresolved";
     const tagsHtml = post.tags.map(t => `<span class="tag-item">${t}</span>`).join("");

@@ -667,3 +667,43 @@
 .delete-comment-btn:hover {
     color: #f44336; 
 }
+
+/* 페이지 이동 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 40px 0;
+}
+
+/* radio 숨기기 */
+.pagination input[type="radio"] {
+    display: none;
+}
+
+/* 기본 버튼 스타일 */
+.pagination label {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 14px;
+    color: #333;
+    background-color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* hover 시 색상 변경 */
+.pagination label:hover {
+    background-color: #ff9f3c;
+    color: white;
+    border-color: #ff9f3c;
+}
+
+/* 클릭된 (checked) 상태 유지 */
+.pagination input[type="radio"]:checked + label {
+    background-color: #ec8201;
+    color: white;
+    border-color: #ec8201;
+}
