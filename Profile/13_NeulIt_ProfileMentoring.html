@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>프로필</title>
+  <link rel="stylesheet" href="13_NeulIt_profile.css">
+  <link rel="stylesheet" href="../13_NeulIt_style.css">
+</head>
+
+<body>
+  <!-- nav -->
+  <header>
+    <nav class="nav-container">
+        <a href="../Lecture/13_NeulIt_LectureMain.html"><img src="../Images/main_logoicon.png" alt="로고" class="logo"></a>
+        <div class="menu">
+            <input type="radio" id="lecture" name="nav" value="lecture">
+            <label for="lecture"><a href="../Lecture/13_NeulIt_LectureMain.html">강의</a></label>
+            <input type="radio" id="mentoring" name="nav" value="mentoring">
+            <label for="mentoring"><a href="../Mentoring/13_NeulIt_MentoringMain.html">멘토링</a></label>
+            <input type="radio" id="community" name="nav" value="community">
+            <label for="community"><a href="../Community/13_NeulIt_CommunityMain.html">커뮤니티</a></label>
+            <input type="radio" id="clip" name="nav" value="clip">
+            <label for="clip"><a href="../Clip/13_NeulIt_ClipMain.html">클립</a></label>
+        </div>
+        <div>
+          <a href="../Basket/13_NeulIt_Basket.html"><img src="../Images/cart.svg" alt="장바구니" class="icon"></a>
+            <div class="profile-dropdown-container">
+              <img src="../Images/profile.svg" alt="마이페이지" class="icon" id="profileIcon">
+            
+              <div class="profile-menu-box" id="profileMenu">
+                <a href="../Profile/13_NeulIt_ProfileDash.html" class="menu-item-header">
+                  <img src="../Images/me.png" alt="프로필 이미지" class="dropdown-profile-img">
+                  <span id="dropdownUserName"></span>
+                  <span class="arrow">&gt;</span>
+                </a>
+                <hr>
+                  <a href="../Profile/13_NeulIt_ProfileLecture.html" class="menu-item">내 학습</a>
+                  <a href="../Profile/13_NeulIt_ProfileMentoring.html" class="menu-item">멘토링</a>
+                  <a href="../Profile/13_NeulIt_ProfileCommunity.html" class="menu-item">커뮤니티 게시글</a>
+                <hr>
+                  <button class="logout-btn" id="logoutButton">로그아웃</button>
+              </div>
+              
+            </div>           
+        </div>
+    </nav>
+  </header>
+
+  <!-- 메인 -->
+  <div class="profile-container">
+    
+    <!-- 메뉴 -->
+    <aside class="profile-aside">
+      <div class="profile-info">
+        <img src="../Images/me.png" alt="프로필 이미지" class="profile-img">        
+        <h2 class="profile-id"></h2>
+        <p class="profile-name"></p>
+        <button class="edit-btn">프로필 수정</button>
+      </div>
+
+      <div class="profile-menu">
+        <a href="13_NeulIt_ProfileDash.html" class="menu-item">대시보드</a>
+        <a href="13_NeulIt_ProfileLecture.html" class="menu-item">내 학습</a>
+        <a href="13_NeulIt_ProfileMentoring.html" class="menu-item active">멘토링</a>
+        <a href="13_NeulIt_ProfileCommunity.html" class="menu-item">커뮤니티 게시글</a>
+      </div>
+    </aside>
+
+    <!-- 멘토링 영역 -->
+    <main class="profile-main">
+      <h1 class="main-title">멘토링</h1>
+
+      <!-- 상태 버튼 -->
+      <div class="study-status">
+        <button class="status-btn active">전체</button>
+        <button class="status-btn">예약 확정</button>
+        <button class="status-btn">이용 완료</button>
+      </div>
+
+        <!-- 이용 완료 카드 (고정) -->
+        <a href="../Mentoring/13_NeulIt_MentoringDetail.html?id=lee-ji-hyun" class="card-link done-fixed">
+          <div class="mentoring-card">
+            <img src="../Images/woman.jpg" alt="멘토링 썸네일" class="mentor-img">
+            <h3 class="mentor-name">이지현</h3>
+            <p class="mentor-category">풀스택 개발자</p>
+            <p class="mentoring-date">2025.09.18 (수) 13:00~14:00</p>
+            <span class="mentoring-status done">이용 완료</span>
+          </div>
+        </a>
+
+        <!-- 멘토링 목록-->
+        <section class="mentoring-list"></section>
+
+    </main>
+  </div>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <img src="../Images/footer_logo.PNG" alt="로고" class="footer-logo">
+      </div>
+      <div class="footer-info">
+        <p>(주)늘잇 | 숙명여자대학교 2025학년도 2학기 웹프로그래밍 13팀 기말과제</p>
+        <p>2415028 김수빈 | 2413954 김영채 | 2414801 김하영 | 2411041 이채연 | 2110359 여수민</p>
+        <p class="footer-copy">© NEULIT. ALL RIGHTS RESERVED</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../Mentoring/13_NeulIt_Mentors.js"></script>
+  <script src="13_NeulIt_ProfileMentoring.js"></script>
+  <script src="../13_NeulIt_dropdown.js"></script>
+
+</body>
+</html>
