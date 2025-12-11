@@ -4,8 +4,7 @@
   padding: 0;
 }
 body {
-  padding-top: 120px !important;
-  padding-bottom: 50px;
+  padding-top: 120px;
 }
 html, body { 
   overscroll-behavior: none;
@@ -21,6 +20,7 @@ html, body {
   font-size: 26px;
   font-weight: 700;
   margin-bottom: 20px;
+  padding-top: 30px;
 }
 
 
@@ -162,17 +162,13 @@ html, body {
 
 /** 결제바 **/
 .checkout-wrap {
-  position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
   background: #fff;
-  border-top: 1px solid #eee;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 15px 0;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
   z-index: 10;
 }
 .checkout-bar {   /* 세부정보 영역 */

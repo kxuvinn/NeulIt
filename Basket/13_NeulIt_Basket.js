@@ -1,20 +1,22 @@
 let userData = {};
+let currentUser = "neulit"; 
 
-// 임시
-let currentUser = localStorage.getItem("loginUser") || "devUser";
+let basketKey = "basket_neulit";
+let purchasedKey = "purchased_neulit";
 
-// 임시
+
+// JSON 로드
 async function loadUserData() {
-    const res = await fetch("/User.json");
+    const res = await fetch("/13_NeulIt_User.json");
     const json = await res.json();
     userData = json;
 
-    if (localStorage.getItem("basket") === null) {
-        localStorage.setItem("basket", JSON.stringify(userData.basket || []));
+    if (localStorage.getItem(basketKey) === null) {
+        localStorage.setItem(basketKey, JSON.stringify(userData.basket || []));
     }
 
-    if (localStorage.getItem("purchased") === null) {
-        localStorage.setItem("purchased", JSON.stringify(userData.purchased || []));
+    if (localStorage.getItem(purchasedKey) === null) {
+        localStorage.setItem(purchasedKey, "[]");
     }
 }
 
@@ -25,23 +27,17 @@ function formatPrice(num) {
 }
 
 
-// 장바구니 로드 + UI 렌더링
+// 장바구니 UI
 let basket = [];
 
 function loadBasketUI() {
     const container = document.getElementById("cart-list");
 
-    const elProduct  = document.querySelector(".sum-product");
-    const elDiscount = document.querySelector(".sum-discount");
-    const elCount    = document.querySelector(".sum-count");
-    const elTotal    = document.querySelector(".sum-total");
     const elCoupon   = document.querySelector(".coupon-select");
-    const payBtn     = document.querySelector(".pay-btn");
     const selectText = document.querySelector(".select-left .highlight");
     const selectAll  = document.getElementById("selectAll");
 
-    basket = JSON.parse(localStorage.getItem("basket") || "[]");
-
+    basket = JSON.parse(localStorage.getItem(basketKey) || "[]");
     container.innerHTML = "";
 
     basket.forEach((courseId, index) => {
@@ -55,12 +51,11 @@ function loadBasketUI() {
           <img src="${c.thumbnail}" class="thumb">
           <div class="info">
             <p class="name">${c.title}</p>
-            <p class="detail">${c.instructor} | <span class="highlight">${c.badge}</span></p>
+            <p class="detail">${c.instructor} | <span class="Highlight">${c.badge}</span></p>
           </div>
           <button class="remove" data-index="${index}">×</button>
           <p class="price">${formatPrice(c.price)}</p>
         `;
-
         container.appendChild(item);
     });
 
@@ -78,7 +73,7 @@ function loadBasketUI() {
 }
 
 
-// 체크된 가격 합산
+// 체크 가격 합산
 function getSelectedPrice() {
     const checks = document.querySelectorAll(".item-check");
     let sum = 0;
@@ -95,17 +90,18 @@ function getSelectedPrice() {
 }
 
 
-// 최종 가격 계산
+// 최종 가격
 function getFinalPrice() {
     const elCoupon = document.querySelector(".coupon-select");
     let selectedPrice = getSelectedPrice();
     let couponValue   = Number(elCoupon.value);
-    let finalPrice    = selectedPrice - couponValue;
+
+    let finalPrice = selectedPrice - couponValue;
     return finalPrice < 0 ? 0 : finalPrice;
 }
 
 
-// 금액 요약
+// 금액 UI 업데이트
 function updateSummary() {
     const elProduct  = document.querySelector(".sum-product");
     const elCount    = document.querySelector(".sum-count");
@@ -127,7 +123,7 @@ function updateSummary() {
 }
 
 
-// 개별 체크박스 이벤트
+// 개별 체크 이벤트
 function bindCheckbox() {
     const checks     = document.querySelectorAll(".item-check");
     const selectText = document.querySelector(".select-left .highlight");
@@ -137,6 +133,7 @@ function bindCheckbox() {
         chk.addEventListener("change", () => {
             const selected = document.querySelectorAll(".item-check:checked").length;
             const total    = checks.length;
+
             selectText.textContent = `${selected} / ${total}`;
             if (selectAll) selectAll.checked = selected === total;
 
@@ -174,7 +171,7 @@ function bindDeleteButtons() {
 
             basket.splice(index, 1);
 
-            localStorage.setItem("basket", JSON.stringify(basket));
+            localStorage.setItem(basketKey, JSON.stringify(basket));
 
             loadBasketUI();
         });
@@ -206,7 +203,7 @@ function bindDeleteSelected() {
 
         basket = remain;
 
-        localStorage.setItem("basket", JSON.stringify(basket));
+        localStorage.setItem(basketKey, JSON.stringify(basket));
 
         if (selectAll) selectAll.checked = false;
 
@@ -229,7 +226,7 @@ function bindPayment() {
 
         if (!confirm(`${formatPrice(finalPrice)}을 결제하시겠습니까?`)) return;
 
-        let purchased = JSON.parse(localStorage.getItem("purchased") || "[]");
+        let purchased = JSON.parse(localStorage.getItem(purchasedKey) || "[]");
 
         const checks = document.querySelectorAll(".item-check");
         const toDelete = [];
@@ -244,12 +241,28 @@ function bindPayment() {
 
         basket = basket.filter(id => !toDelete.includes(id));
 
-        localStorage.setItem("purchased", JSON.stringify(purchased));
-        localStorage.setItem("basket", JSON.stringify(basket));
+        localStorage.setItem(purchasedKey, JSON.stringify(purchased));
+        localStorage.setItem(basketKey, JSON.stringify(basket));
 
         alert("결제가 완료되었습니다!");
         loadBasketUI();
     };
+}
+
+function bindCardClick() {
+    const cards = document.querySelectorAll(".cart-box");
+
+    cards.forEach((card, index) => {
+        card.addEventListener("click", (e) => {
+
+            if (e.target.classList.contains("item-check")) return;
+
+            if (e.target.classList.contains("remove")) return;
+
+            const courseId = basket[index];
+            window.location.href = `../Lecture/13_NeulIt_LectureDetail.html?id=${courseId}`;
+        });
+    });
 }
 
 
@@ -257,4 +270,5 @@ function bindPayment() {
 document.addEventListener("DOMContentLoaded", async () => {
     await loadUserData();
     loadBasketUI();
+    bindCardClick();
 });
